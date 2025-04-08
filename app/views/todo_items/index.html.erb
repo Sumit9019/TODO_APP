@@ -1,0 +1,56 @@
+<p id="notice"><%= notice %></p>
+
+<h1>Todo Items</h1>
+
+<!-- Search Filter Form -->
+<%= form_with(url: todo_items_path, method: :get, local: true) do %>
+  <div class="form-group">
+    <%= label_tag :title, 'Search by Title' %>
+    <%= text_field_tag :title, params[:title], class: 'form-control' %>
+  </div>
+  
+  <div class="form-group">
+    <%= label_tag :priority, 'Search by Priority' %>
+    <%= select_tag :priority, options_for_select(['', 'Low', 'Medium', 'High'], params[:priority]), class: 'form-control' %>
+  </div>
+  
+  <%= submit_tag 'Search', class: 'btn btn-primary' %>
+<% end %>
+
+<br>
+
+<!-- Todo Items Table -->
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Priority</th>
+      <th>Task Level</th>
+      <th>Deadline</th>
+      <th colspan="3">Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @todo_items.each do |todo_item| %>
+      <tr>
+        <td><%= todo_item.title %></td>
+        <td><%= todo_item.priority.to_s.capitalize %></td> <!-- Capitalize the priority for better readability -->
+        <td><%= todo_item.level %></td> <!-- Display the task level here -->
+        <td><%= todo_item.deadline %></td>
+        <td><%= link_to 'Show', todo_item, class: 'btn btn-info' %></td>
+        <td><%= link_to 'Edit', edit_todo_item_path(todo_item), class: 'btn btn-warning' %></td>
+        <td><%= button_to 'Destroy', todo_item, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-danger' %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<!-- Pagination Links -->
+<div class="pagination">
+  <%= paginate @todo_items %>
+</div>
+
+<br>
+
+<%= link_to 'New Todo Item', new_todo_item_path, class: 'btn btn-success' %>

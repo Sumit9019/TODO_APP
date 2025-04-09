@@ -1,0 +1,14 @@
+{
+  "application.js": "/packs/js/application-4513fc7558adf721a3ad.js",
+  "application.js.map": "/packs/js/application-4513fc7558adf721a3ad.js.map",
+  "entrypoints": {
+    "application": {
+      "js": [
+        "/packs/js/application-4513fc7558adf721a3ad.js"
+      ],
+      "js.map": [
+        "/packs/js/application-4513fc7558adf721a3ad.js.map"
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+<%= form_with(model: todo_item, local: true) do |form| %>
+  <% if todo_item.errors.any? %>
+    <div class="alert alert-danger" id="error_explanation" style="border: 1px solid #dc3545; padding: 15px; background-color: #f8d7da; color: #721c24; border-radius: 5px;">
+      <h2><%= pluralize(todo_item.errors.count, "error") %> prohibited this Todo Item from being saved:</h2>
+      <ul>
+        <% todo_item.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :title %><br>
+    <%= form.text_field :title, class: "form-control" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :priority %><br>
+    <%= form.select :priority, TodoItem::PRIORITY_LEVELS.map { |p| [p.titleize, p] }, prompt: "Select Priority", class: "form-control" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :deadline %><br>
+    <%= form.datetime_select :deadline, class: "form-control" %>
+  </div>
+
+  <div class="actions mt-3">
+    <%= form.submit "Save Todo", class: "btn btn-primary" %>
+  </div>
+<% end %>
